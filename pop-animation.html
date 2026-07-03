@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pop Animation - P as a Person</title>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #1a1a2e;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            display: flex;
+            gap: 250px;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .word-container {
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+        }
+
+        /* 人的整体 */
+        .person {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 头部 */
+        .head {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-bottom: -30px;
+        }
+
+        /* P 字母 = 身体（圆润字体） */
+        .letter {
+            font-size: 140px;
+            font-weight: normal;
+            font-family: Arial, sans-serif;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        /* 大腿 */
+        .upper-leg {
+            width: 12px;
+            height: 35px;
+            transform-origin: top center;
+            flex-shrink: 0;
+            margin-left: -45px;
+        }
+
+        /* 小腿 */
+        .lower-leg {
+            width: 12px;
+            height: 30px;
+            transform-origin: top center;
+            flex-shrink: 0;
+            margin-left: -45px;
+        }
+
+        /* 脚 */
+        .foot {
+            width: 30px;
+            height: 8px;
+            border-radius: 4px;
+            flex-shrink: 0;
+            transform-origin: left center;
+            margin-left: -45px;
+        }
+
+        /* o 字母（圆润字体） */
+        .o {
+            font-size: 140px;
+            font-weight: normal;
+            font-family: Arial, sans-serif;
+            line-height: 1;
+            color: #ffff00;
+            margin-bottom: 72px;
+        }
+
+        /* 站立状态（Pop 大写） */
+        .word-container.pop .head,
+        .word-container.pop .upper-leg,
+        .word-container.pop .lower-leg,
+        .word-container.pop .foot {
+            background-color: #e94560;
+        }
+        .word-container.pop .letter {
+            color: #ffff00;
+        }
+
+        /* 站立状态（pop 小写） */
+        .word-container.pop .person.lowercase .head,
+        .word-container.pop .person.lowercase .upper-leg,
+        .word-container.pop .person.lowercase .lower-leg,
+ 
+        .word-container.pop .person.lowercase .letter {
+            color: #ffff00;
+        }
+
+        /* ============== 屈膝伸直 = 跳跃动画 ============== */
+        .word-container.pop .person.jumping {
+            animation: crouchToJump 0.8s ease-in-out infinite;
+        }
+
+        @keyframes crouchToJump {
+            0%, 100% {
+                /* 伸直 = 站立 = 最高点（跳跃） */
+                transform: translateY(-40px);
+            }
+            50% {
+                /* 弯曲 = 蹲下 = 最低点（蓄力） */
+                transform: translateY(20px);
+            }
+        }
+
+        /* 大腿：伸直时向上（跳跃），弯曲时向下 */
+        .word-container.pop .person.jumping .upper-leg {
+            animation: thighJump 0.8s ease-in-out infinite;
+        }
+
+        @keyframes thighJump {
+            0%, 100% {
+                /* 伸直 */
+                transform: rotate(0deg);
+            }
+            50% {
+                /* 弯曲：抬膝 */
+                transform: rotate(-40deg);
+            }
+        }
+
+        /* 小腿：伸直时向后（跳起），弯曲时向前 */
+        .word-container.pop .person.jumping .lower-leg {
+            animation: calfJump 0.8s ease-in-out infinite;
+        }
+
+        @keyframes calfJump {
+            0%, 100% {
+                /* 伸直 */
+                transform: rotate(0deg);
+            }
+            50% {
+                /* 弯曲 */
+                transform: rotate(50deg);
+            }
+        }
+
+        /* 脚：伸直时抬起，弯曲时放下 */
+        .word-container.pop .person.jumping .foot {
+            animation: footJump 0.8s ease-in-out infinite;
+        }
+
+        @keyframes footJump {
+            0%, 100% {
+                transform: rotate(-15deg);
+            }
+            50% {
+                transform: rotate(0deg);
+            }
+        }
+
+        /* P 字母：弯曲时前倾 */
+        .word-container.pop .person.jumping .letter {
+            animation: torsoJump 0.8s ease-in-out infinite;
+        }
+
+        @keyframes torsoJump {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(10deg);
+            }
+        }
+
+        /* 标签 */
+        .label {
+            text-align: center;
+            margin-top: 30px;
+            color: #888;
+            font-size: 16px;
+        }
+
+        .description {
+            color: #666;
+            font-size: 12px;
+            margin-top: 8px;
+            text-align: center;
+            max-width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="wrapper">
+            <div class="word-container pop">
+                <!-- p = 跳跃的人 -->
+                <div class="person jumping">
+                    <div class="head"></div>
+                    <div class="letter">p</div>
+                    <div class="upper-leg"></div>
+                    <div class="lower-leg"></div>
+                    <div class="foot"></div>
+                </div>
+                <div class="o">o</div>
+                <!-- p = 蹲下的人（静止） -->
+                <div class="person lowercase">
+                    <div class="head"></div>
+                    <div class="letter">p</div>
+                    <div class="upper-leg"></div>
+                    <div class="lower-leg"></div>
+                    <div class="foot"></div>
+                </div>
+            </div>
+            <!-- <div class="label">Pop / pop</div>
+            <div class="description">左边 p = 跳跃<br>右边 p = 站立不动</div> -->
+        </div>
+    </div>
+</body>
+</html>
